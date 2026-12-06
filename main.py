@@ -26,6 +26,9 @@ def main() -> None:
     assert 1 <= len(text) <= 800, f"pitch is {len(text)} chars"
     assert text.strip(), "pitch must not be only whitespace"
     assert len(LINES) == 4, f"pitch must be exactly four lines, got {len(LINES)}"
+    for i, line in enumerate(LINES):
+        assert line.strip(), f"line {i + 1} must not be blank"
+    assert LINES[0].startswith("Name: "), "line 1 must name the game"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
